@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Архів проповідей</title>
+  <meta name="description" content="Короткі огляди суботніх проповідей, уривки з Писання та питання для роздумів." />
+  <meta property="og:title" content="Архів проповідей" />
+  <meta property="og:description" content="Огляди суботніх проповідей, ключові вірші, що почитати по темі та питання для роздумів." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f7f6f2" id="theme-color-meta" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f0eee8;
+      --text: #1f2328;
+      --text-muted: #596069;
+      --border: #e3e0d8;
+      --accent: #2c4a3e;
+      --accent-soft: #e6efe9;
+      --accent-text: #1f362d;
+      --quote-bg: #f3f1eb;
+      --quote-border: #2c4a3e;
+      --shadow: 0 2px 10px rgba(20, 24, 28, 0.05);
+      --radius: 14px;
+      --font-size: 18px;
+      --line-height: 1.68;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14171a;
+      --surface: #1d2126;
+      --surface-soft: #262b32;
+      --text: #e8eaed;
+      --text-muted: #9aa3ad;
+      --border: #2f363f;
+      --accent: #7fb39c;
+      --accent-soft: #22322b;
+      --accent-text: #a7d4c0;
+      --quote-bg: #22272d;
+      --quote-border: #7fb39c;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Container */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Home Intro & Filters */
+    .hero {
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.9em;
+      color: var(--text-muted);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-group + .filter-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip.active {
+      color: #101613;
+      font-weight: 600;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .reset-link {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Sermon Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .meta-pill {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.22em;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .card-scripture {
+      font-size: 0.85em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-teaser {
+      margin: 0 0 12px;
+      font-size: 0.92em;
+      color: var(--text-muted);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Article View */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .article-title {
+      margin: 0 0 10px;
+      font-size: 1.55em;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .article-scripture {
+      font-size: 0.9em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .verse-box {
+      margin: 0 0 24px;
+      padding: 16px 18px;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--quote-border);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .verse-text {
+      margin: 0 0 6px;
+      font-style: italic;
+      font-size: 1.02em;
+    }
+
+    .verse-ref {
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.18em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .section p {
+      margin: 0 0 12px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+
+    .section li {
+      margin-bottom: 8px;
+    }
+
+    .info-box {
+      margin-top: 26px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .info-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.05em;
+      color: var(--text);
+    }
+
+    .reading-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reading-list li {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94em;
+    }
+
+    .reading-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .reading-ref {
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .questions-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.95em;
+    }
+
+    .questions-list li {
+      margin-bottom: 10px;
+    }
+
+    .questions-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action Bar */
+    .actions {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    [data-theme="dark"] .wa-btn {
+      color: #101613;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.99);
+    }
+
+    .related-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .related-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .related-btn strong {
+      display: block;
+      font-size: 0.96em;
+      margin-bottom: 2px;
+    }
+
+    .related-btn span {
+      font-size: 0.82em;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2328;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #e8eaed;
+      color: #14171a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .article {
+        padding: 32px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="homeBtn" type="button" aria-label="На головну">
+        <span class="brand-dot"></span>
+        <span>Архів проповідей</span>
+      </button>
+      <div class="controls">
+        <button class="ctrl-btn" id="fontDec" type="button" title="Зменшити шрифт" aria-label="Зменшити шрифт">А−</button>
+        <button class="ctrl-btn" id="fontInc" type="button" title="Збільшити шрифт" aria-label="Збільшити шрифт">А+</button>
+        <button class="ctrl-btn" id="themeToggle" type="button" title="Змінити тему" aria-label="Змінити тему">☾</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+  <div class="toast" id="toast">Скопійовано для WhatsApp</div>
+
+  <script>
+    /* =====================================================================
+       БАЗА ПРОПОВІДЕЙ
+       Щоб додати нову проповідь, просто додай новий об'єкт на початок масиву.
+       ===================================================================== */
+    const SERMONS = [
+      {
+        id: "sermon-igor-2026-12-26",
+        date: "26.12.2026",
+        preacher: "Брат Ігор",
+        readTime: "4 хв",
+        title: "Бути прикладом для вірних у слові, житті та дусі",
+        scripture: "1 Тимофія 4:12–16; Галатів 5:13–25",
+        topics: ["Приклад для вірних", "Боротьба плоті та духа", "Готовність до вічності"],
+        teaser: "Нам здається, що попереду ще багато часу, але життя минає швидко. Чому для Бога немає «дрібних» гріхів і як не втратити духовний вогонь?",
+        keyVerse: {
+          text: "«Ніхто нехай не гордує молодістю твоєю, але будь зразком для вірних у слові, у житті, у любові, у дусі, у вірі, у чистоті»",
+          ref: "1 Тимофія 4:12"
+        },
+        sections: [
+          {
+            heading: "1. Короткочасність життя та готовність до вічності",
+            paragraphs: [
+              "Брат Ігор розпочав із особистого свідчення: втрата близької людини за останні два тижні змусила по-іншому подивитися на земне життя. Хоча ми всі знаємо, що смерть прийшла у світ через гріх і розлука неминуча, коли вона торкається твоєї сім’ї, питання готовності до зустрічі з Богом стає максимально гострим.",
+              "Людина нічого не може забрати із собою — на землі залишаються рідні, дім, майно і все набуте. Навіть відомий мільярдер, який перед смертю віддав усі свої статки на благодійність, не зміг купити собі додаткового часу. Як свідчить Писання, жодна людина не може дати Богові викуп за душу свою чи свого ближнього.",
+              "Нам здається, що ми ще молоді й попереду багато років, але життя минає дуже швидко. Тому важливо не чекати останньої миті, а вже сьогодні чесно спитати себе: чим саме я послужив для слави Господа?"
+            ]
+          },
+          {
+            heading: "2. Бути зразком саме для вірних",
+            paragraphs: [
+              "Апостол Павло писав Тимофію, який із дитинства був вихований у вірі мамою та бабусею і служив у великому й розпусному місті. Павло ставить перед ним високу планку: бути прикладом не лише для невіруючих, а насамперед для вірних — людей, які вже знають Бога і служать Йому.",
+              "Бути світлом серед темряви непросто, але бути світлом серед світла, прикладом для тих, хто сам знає Писання, — це справжній духовний подвиг. Особливо важливо бути зразком у дусі: мати живий духовний вогонь і щиру любов до Бога, яка виганяє страх перед смертю, а не формальну віру."
+            ]
+          },
+          {
+            heading: "3. Боротьба плоті та духа: чому немає «дрібних» гріхів",
+            paragraphs: [
+              "Духовний ріст і здатність бути прикладом неможливі, якщо людина не наводить порядку в повсякденному житті. Війна між плоттю та духом не закінчується після однієї перемоги — вона триває до кінця нашого земного шляху або до приходу Христа."
+            ],
+            bullets: [
+              "<strong>Небезпека дрібних компромісів:</strong> у Посланні до Галатів (5:19–21) поряд із блудом, ідолослужінням та вбивством стоять ворожнеча, сварки, заздрість, гнів і незгоди. У Бога немає «малих» і «великих» гріхів: якщо ворог не може зламати християнина великим падінням, він тихо руйнує його через буденні речі.",
+              "<strong>Ознака духовності — реальні плоди:</strong> про стан серця свідчать не гучні слова і навіть не духовні дари (Христос колись сказав учням: «Не знаєте, якого ви духа»), а плід Духа — любов, радість, мир, довготерпіння, доброта, милосердя, віра, лагідність і стриманість (Гал. 5:22–23).",
+              "<strong>Щоденна праця:</strong> щоб ці плоди дозрівали, потрібно щодня розпинати свою плоть із її пристрастями та бажаннями, поступаючи за Духом, а не за власними емоціями."
+            ]
+          },
+          {
+            heading: "4. Як зберегти духовний вогонь (1 Тимофія 4:13–16)",
+            paragraphs: [
+              "Щоб не звикнути жити без плоду і не спізнитися до приходу Господа (коли двоє будуть поруч, і один буде взятий, а другий залишиться), Павло дає прості й практичні кроки:"
+            ],
+            bullets: [
+              "<strong>Регулярно читати Писання:</strong> без Слова Божого не варто дивуватися, чому згасає духовний вогонь — Біблія допомагає чесно перевіряти себе.",
+              "<strong>Триматися спільноти:</strong> не залишати зібрань і підтримувати одне одного, бо наодинці встояти значно важче.",
+              "<strong>Вникати в себе:</strong> постійно стежити за власним духовним станом і вченням.",
+              "<strong>Мати перед собою ціль:</strong> згадати християнина, на якого ти рівняєшся, і прагнути жити так, щоб одного дня самому стати духовним прикладом навіть для такої людини."
+            ]
+          }
+        ],
+        reading: [
+          { ref: "1 Тимофія 4:12–16", note: "Шість напрямків духовного прикладу та заклик вникати в Писання" },
+          { ref: "Галатів 5:13–26", note: "Боротьба плоті та Духа, перелік плодів Духа" },
+          { ref: "Псалом 90 (у синод. 89)", note: "Про короткочасність людського життя і мудрість рахувати дні" },
+          { ref: "2 Тимофія 1:6–8", note: "Про те, як розпалювати Божий дар у собі" }
+        ],
+        questions: [
+          "Якби моє земне життя закінчилося сьогодні, чим саме я послужив для слави Бога, а не лише для себе?",
+          "Які «дрібні» гріхи (роздратування, заздрість, суперечки) я схильний виправдовувати, хоча Писання ставить їх в один ряд із тяжкими?",
+          "Хто є для мене духовним прикладом сьогодні — і що мені треба змінити в собі, щоб стати прикладом для інших?"
+        ]
+      },
+      {
+        id: "sermon-vasya-2026-12-26",
+        date: "26.12.2026",
+        preacher: "Брат Вася",
+        readTime: "3 хв",
+        title: "Віра, випробувана в труднощах",
+        scripture: "Якова 1:2–4, 12–25; Римлян 5:1–4; Ісаї 41:10; Луки 6:46–48",
+        topics: ["Віра у випробуваннях", "Виконання Слова"],
+        teaser: "Бог не обіцяє життя без проблем, але обіцяє провести через них. Чому знати Біблію напам’ять ще не означає будувати дім на камені?",
+        keyVerse: {
+          text: "«Будьте ж виконавцями слова, а не тільки слухачами, що обманюють самих себе»",
+          ref: "Якова 1:22"
+        },
+        sections: [
+          {
+            heading: "1. Справжня віра проявляється у випробуваннях",
+            paragraphs: [
+              "Легко дякувати Богові й триматися віри, коли в житті все спокійно. Але реальний стан серця видно саме тоді, коли приходять труднощі. Апостол Яків закликає приймати випробування з радістю, бо перевірка віри виробляє терпіння, а терпіння веде до духовної зрілості (Якова 1:2–4).",
+              "Ту саму послідовність описує й апостол Павло: маючи мир із Богом через Ісуса Христа, ми можемо не падати духом у скорботах, знаючи, що скорбота народжує терпіння, терпіння — досвідченість, а досвідченість — надію (Римлян 5:1–4). Як золото очищається вогнем, так і наша віра загартовується через складні обставини."
+            ]
+          },
+          {
+            heading: "2. Бог не обіцяє життя без бур, але обіцяє бути поруч",
+            paragraphs: [
+              "Біблія не приховує, що навіть найвірніші Божі люди проходили через важкі випробування:"
+            ],
+            bullets: [
+              "<strong>Авраам</strong> — йшов довгим шляхом перевірки віри;",
+              "<strong>Йосип</strong> — пережив зраду рідних братів;",
+              "<strong>Давид</strong> — роками переховувався від переслідувань Саула;",
+              "<strong>Йов</strong> — в одну мить втратив усе своє майно і статок."
+            ]
+          },
+          {
+            heading: "3. Звідки приходять спокуси і як тримати себе в руках",
+            paragraphs: [
+              "Усі ці мужі віри зберегли довіру до Бога до кінця. Бог ніде не обіцяв, що на шляху віруючого не буде проблем, але Він дав тверду обітницю: «Не бійся, бо Я з тобою; не лякайся, бо Я Бог твій; Я укріплю тебе, і поможу тобі, і підтримаю тебе правицею правди Моєї» (Ісаї 41:10).",
+              "У спокусах не можна звинувачувати Бога — Він нікого не спокушує злом. Кожна людина спокушається власними бажаннями, і гріх, коли дозріє, веде до смерті (Якова 1:13–15). Від Бога походить усякий добрий дар. Тому Писання дає просте й практичне правило на щодень: бути швидким на слухання, повільним на слова і повільним на гнів, бо гнів людини не чинить Божої правди (Якова 1:19–20)."
+            ]
+          },
+          {
+            heading: "4. Небезпека бути лише слухачем",
+            paragraphs: [
+              "Можна багато років ходити на зібрання, читати Біблію, знати біблійні історії й цитувати вірші напам’ять — і водночас не дозволяти Слову змінювати своє життя. Наприклад, чути, що треба прощати, але тримати образу; чути, що треба любити, але не любити.",
+              "Яків порівнює таку людину з тим, хто подивився в дзеркало й одразу забув, як виглядає (Якова 1:23–24). А Ісус ставить пряме питання: «Що ви звете Мене: Господи, Господи, а не робите того, що Я кажу?» (Луки 6:46). Хто чує і виконує — будує дім на камені, і повінь його не зруйнує. Хто лише чує — будує без фундаменту, і перше серйозне випробування все завалить (Луки 6:47–48; Матвія 7:24–27)."
+            ]
+          }
+        ],
+        reading: [
+          { ref: "Якова 1:1–27", note: "Про випробування, джерело спокус та виконання Слова" },
+          { ref: "Римлян 5:1–5", note: "Як скорботи формують терпіння, досвідченість і надію" },
+          { ref: "Ісаї 41:10", note: "Божа обітниця підтримки у важких обставинах" },
+          { ref: "Луки 6:46–49 та Матвія 7:24–27", note: "Притча про два фундаменти — камінь і пісок" }
+        ],
+        questions: [
+          "Як я зазвичай реагую, коли приходять несподівані труднощі — панікою, наріканням чи довірою Богові?",
+          "У якій конкретній сфері життя я добре знаю, що каже Біблія, але поки що лише «слухач», а не «виконавець»?",
+          "Чи вдається мені на практиці бути «швидким на слухання, повільним на слова і повільним на гнів» у родині та на роботі?"
+        ]
+      }
+    ];
+
+    // State
+    const state = {
+      search: "",
+      date: "ALL",
+      topic: "ALL",
+      preacher: "ALL",
+      fontSize: Number(localStorage.getItem("sermon_font_size")) || 18,
+      theme: localStorage.getItem("sermon_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    };
+
+    const app = document.getElementById("app");
+    const progressBar = document.getElementById("progressBar");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeMeta = document.getElementById("theme-color-meta");
+    const toastEl = document.getElementById("toast");
+
+    function applyPreferences() {
+      document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+      document.documentElement.setAttribute("data-theme", state.theme);
+      themeToggle.textContent = state.theme === "dark" ? "☀" : "☾";
+      themeMeta.setAttribute("content", state.theme === "dark" ? "#14171a" : "#f7f6f2");
+      localStorage.setItem("sermon_font_size", state.fontSize);
+      localStorage.setItem("sermon_theme", state.theme);
+    }
+
+    document.getElementById("fontInc").addEventListener("click", () => {
+      state.fontSize = Math.min(24, state.fontSize + 1);
+      applyPreferences();
+    });
+
+    document.getElementById("fontDec").addEventListener("click", () => {
+      state.fontSize = Math.max(15, state.fontSize - 1);
+      applyPreferences();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyPreferences();
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      window.location.hash = "";
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function getUniqueDates() {
+      return [...new Set(SERMONS.map(s => s.date))];
+    }
+
+    function getUniqueTopics() {
+      return [...new Set(SERMONS.flatMap(s => s.topics))];
+    }
+
+    function getUniquePreachers() {
+      return [...new Set(SERMONS.map(s => s.preacher))];
+    }
+
+    function filterSermons() {
+      const q = state.search.trim().toLowerCase();
+      return SERMONS.filter(s => {
+        if (state.date !== "ALL" && s.date !== state.date) return false;
+        if (state.topic !== "ALL" && !s.topics.includes(state.topic)) return false;
+        if (state.preacher !== "ALL" && s.preacher !== state.preacher) return false;
+        if (!q) return true;
+        const haystack = [
+          s.title,
+          s.preacher,
+          s.date,
+          s.scripture,
+          s.teaser,
+          s.keyVerse.text,
+          ...s.topics,
+          ...s.sections.flatMap(sec => [sec.heading, ...(sec.paragraphs || []), ...(sec.bullets || [])])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHome() {
+      progressBar.style.width = "0%";
+      document.title = "Архів проповідей";
+
+      const dates = getUniqueDates();
+      const topics = getUniqueTopics();
+      const preachers = getUniquePreachers();
+      const list = filterSermons();
+      const hasFilters = state.search || state.date !== "ALL" || state.topic !== "ALL" || state.preacher !== "ALL";
+
+      app.innerHTML = `
+        <section class="hero">
+          <h1>Суботні проповіді</h1>
+          <p>Короткі огляди, місця з Писання та питання для роздумів.</p>
+        </section>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Пошук по темі, слову чи віршу..."
+            value="${escapeHtml(state.search)}"
+          />
+          <button type="button" id="searchClear" class="search-clear ${state.search ? "visible" : ""}" aria-label="Очистити">×</button>
+        </div>
+
+        <section class="filter-panel">
+          <div class="filter-group">
+            <div class="filter-label">Дата зібрання</div>
+            <div class="chips" data-filter="date">
+              <button class="chip ${state.date === "ALL" ? "active" : ""}" data-val="ALL">Усі дати</button>
+              ${dates.map(d => `<button class="chip ${state.date === d ? "active" : ""}" data-val="${escapeHtml(d)}">${escapeHtml(d)}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label">Тема</div>
+            <div class="chips" data-filter="topic">
+              <button class="chip ${state.topic === "ALL" ? "active" : ""}" data-val="ALL">Усі теми</button>
+              ${topics.map(t => `<button class="chip ${state.topic === t ? "active" : ""}" data-val="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label">Проповідник</div>
+            <div class="chips" data-filter="preacher">
+              <button class="chip ${state.preacher === "ALL" ? "active" : ""}" data-val="ALL">Усі</button>
+              ${preachers.map(p => `<button class="chip ${state.preacher === p ? "active" : ""}" data-val="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <div class="results-meta">
+          <span>Знайдено: ${list.length}</span>
+          ${hasFilters ? `<button type="button" class="reset-link" id="resetFilters">Скинути фільтри</button>` : ""}
+        </div>
+
+        <section class="cards">
+          ${list.length ? list.map(s => `
+            <a class="card" href="#${encodeURIComponent(s.id)}">
+              <div class="card-meta">
+                <span class="meta-pill">${escapeHtml(s.date)}</span>
+                <span>${escapeHtml(s.preacher)}</span>
+                <span>•</span>
+                <span>${escapeHtml(s.readTime)}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(s.title)}</h2>
+              <div class="card-scripture">${escapeHtml(s.scripture)}</div>
+              <p class="card-teaser">${escapeHtml(s.teaser)}</p>
+              <div class="card-tags">
+                ${s.topics.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </a>
+          `).join("") : `
+            <div class="empty-state">
+              За вашим запитом нічого не знайдено. Спробуйте змінити фільтри або пошук.
+            </div>
+          `}
+        </section>
+      `;
+
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderHome();
+        const freshInput = document.getElementById("searchInput");
+        freshInput.focus();
+        freshInput.setSelectionRange(state.search.length, state.search.length);
+      });
+
+      searchClear.addEventListener("click", () => {
+        state.search = "";
+        renderHome();
+      });
+
+      document.querySelectorAll(".chips").forEach(group => {
+        const type = group.dataset.filter;
+        group.querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state[type] = btn.dataset.val;
+            renderHome();
+          });
+        });
+      });
+
+      const resetBtn = document.getElementById("resetFilters");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.search = "";
+          state.date = "ALL";
+          state.topic = "ALL";
+          state.preacher = "ALL";
+          renderHome();
+        });
+      }
+    }
+
+    function renderSermon(sermon) {
+      document.title = sermon.title + " — Архів проповідей";
+      const sameDay = SERMONS.filter(s => s.date === sermon.date && s.id !== sermon.id);
+
+      app.innerHTML = `
+        <button type="button" class="back-btn" id="backBtn">← До всіх проповідей</button>
+
+        <article class="article">
+          <div class="article-meta">
+            <span class="meta-pill">${escapeHtml(sermon.date)}</span>
+            <span>${escapeHtml(sermon.preacher)}</span>
+            <span>•</span>
+            <span>Читання ~${escapeHtml(sermon.readTime)}</span>
+          </div>
+
+          <h1 class="article-title">${escapeHtml(sermon.title)}</h1>
+          <div class="article-scripture">Місця з Писання: ${escapeHtml(sermon.scripture)}</div>
+
+          <blockquote class="verse-box">
+            <p class="verse-text">${escapeHtml(sermon.keyVerse.text)}</p>
+            <div class="verse-ref">${escapeHtml(sermon.keyVerse.ref)}</div>
+          </blockquote>
+
+          ${sermon.sections.map(sec => `
+            <section class="section">
+              <h2>${escapeHtml(sec.heading)}</h2>
+              ${(sec.paragraphs || []).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+              ${sec.bullets && sec.bullets.length ? `
+                <ul>
+                  ${sec.bullets.map(b => `<li>${b}</li>`).join("")}
+                </ul>
+              ` : ""}
+            </section>
+          `).join("")}
+
+          <section class="info-box">
+            <h3>Що почитати по цій темі</h3>
+            <ul class="reading-list">
+              ${sermon.reading.map(r => `
+                <li>
+                  <span class="reading-ref">${escapeHtml(r.ref)}</span>
+                  <span>${escapeHtml(r.note)}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </section>
+
+          <section class="info-box">
+            <h3>Питання для роздумів</h3>
+            <ol class="questions-list">
+              ${sermon.questions.map(q => `<li>${escapeHtml(q)}</li>`).join("")}
+            </ol>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="wa-btn" id="copyWaBtn">Скопіювати анонс для WhatsApp</button>
+          </div>
+
+          ${sameDay.length ? `
+            <div class="related-box">
+              <div class="related-label">Ще з цього зібрання (${escapeHtml(sermon.date)})</div>
+              ${sameDay.map(other => `
+                <button type="button" class="related-btn" data-id="${escapeHtml(other.id)}">
+                  <div>
+                    <strong>${escapeHtml(other.title)}</strong>
+                    <span>${escapeHtml(other.preacher)} • ${escapeHtml(other.readTime)}</span>
+                  </div>
+                  <span>→</span>
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      updateProgress();
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.hash = "";
+      });
+
+      document.querySelectorAll(".related-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          window.location.hash = "#" + btn.dataset.id;
+        });
+      });
+
+      document.getElementById("copyWaBtn").addEventListener("click", async () => {
+        const cleanUrl = window.location.href.split("#")[0] + "#" + sermon.id;
+        const message = `*${sermon.title}*\n${sermon.preacher} • ${sermon.date}\n\n${sermon.teaser}\n\nЧитати повністю:\n${cleanUrl}`;
+        try {
+          await navigator.clipboard.writeText(message);
+          showToast("Анонс і посилання скопійовано для WhatsApp");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = message;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Анонс і посилання скопійовано для WhatsApp");
+        }
+      });
+    }
+
+    function updateProgress() {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!id) {
+        progressBar.style.width = "0%";
+        return;
+      }
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        progressBar.style.width = "100%";
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      progressBar.style.width = pct + "%";
+    }
+
+    function route() {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      const found = SERMONS.find(s => s.id === id);
+      if (found) {
+        renderSermon(found);
+      } else {
+        renderHome();
+      }
+    }
+
+    window.addEventListener("hashchange", route);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    applyPreferences();
+    route();
+  </script>
+</body>
+</html>
