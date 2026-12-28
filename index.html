@@ -68,6 +68,10 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     button,
     input[type="range"] {
       touch-action: manipulation;
@@ -156,7 +160,7 @@
       transform: none;
     }
 
-    /* Always-Visible Compact Font Control Bar */
+    /* Font Control Bar */
     .font-panel {
       border-top: 1px solid var(--border);
       background: color-mix(in srgb, var(--surface) 95%, transparent);
@@ -646,6 +650,282 @@
       margin-bottom: 8px;
     }
 
+    /* Clickable Bible References */
+    .bible-ref {
+      font: inherit;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0 1px;
+      margin: 0;
+      cursor: pointer;
+      display: inline;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      border-radius: 4px;
+      transition: background 0.14s ease;
+    }
+
+    .bible-ref:hover,
+    .bible-ref:active,
+    .bible-ref.open {
+      background: var(--accent-soft);
+      text-decoration-style: solid;
+    }
+
+    .bible-inline-card {
+      margin: 10px 0 16px;
+      padding: 14px 15px;
+      background: var(--quote-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      font-size: 0.92em;
+      line-height: 1.58;
+      animation: bibleSlide 0.16s ease-out;
+    }
+
+    @keyframes bibleSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bible-inline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bible-inline-title {
+      font-weight: 700;
+      color: var(--accent-text);
+      font-size: 0.95em;
+    }
+
+    .bible-inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bible-chapter-link {
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .bible-close-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bib-tr-block + .bib-tr-block {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bib-tr-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bib-tr-note {
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
+
+    .bib-verse-num {
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--accent);
+      vertical-align: super;
+      margin-right: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bib-bracket {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .bib-verse-line {
+      margin: 0 0 8px;
+    }
+
+    .bib-verse-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .bib-note-banner {
+      margin-bottom: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Bottom-Sheet Bible Modal */
+    .bible-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bible-modal.open {
+      display: flex;
+    }
+
+    .bible-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 16, 18, 0.56);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .bible-sheet {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 740px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.2s ease-out;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .bible-sheet-grab {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 9px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .bible-sheet-head {
+      padding: 8px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bible-sheet-title {
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .bible-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 16px 12px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .bible-tab {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bible-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .bible-tab.active {
+      color: #101613;
+    }
+
+    .bible-sheet-body {
+      padding: 16px 16px 32px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.96em;
+      line-height: 1.65;
+    }
+
+    .bib-pair {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bib-pair:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .bib-pair-syn {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.94em;
+    }
+
     /* Visual Diagrams & Inline Media */
     .visual-block {
       margin: 18px 0 8px;
@@ -868,7 +1148,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
+      z-index: 300;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       text-align: center;
       max-width: 90vw;
@@ -887,6 +1167,12 @@
     @media (min-width: 560px) {
       .compare-grid {
         grid-template-columns: 1fr 1fr;
+      }
+      .bible-sheet {
+        border-radius: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        max-height: 82vh;
       }
     }
 
@@ -927,26 +1213,45 @@
   </header>
 
   <main class="container" id="app"></main>
+
+  <div class="bible-modal" id="bibleModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bibleModalTitle">
+    <div class="bible-modal-backdrop" id="bibleModalBackdrop"></div>
+    <div class="bible-sheet">
+      <div class="bible-sheet-grab"></div>
+      <div class="bible-sheet-head">
+        <h3 class="bible-sheet-title" id="bibleModalTitle"></h3>
+        <button type="button" class="bible-close-btn" id="bibleModalClose" aria-label="Закрити">×</button>
+      </div>
+      <div class="bible-tabs" role="tablist">
+        <button type="button" class="bible-tab" data-tab="both" role="tab">Разом</button>
+        <button type="button" class="bible-tab" data-tab="msc" role="tab">МСЦ ЕХБ</button>
+        <button type="button" class="bible-tab" data-tab="syn" role="tab">Синодальний</button>
+      </div>
+      <div class="bible-sheet-body" id="bibleModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Скопійовано</div>
 
   <script>
     /* =====================================================================
-       НАЛАШТУВАННЯ ЗАВАНТАЖЕННЯ З ПАПКИ sermons/
-       На GitHub Pages (username.github.io/repo) owner і repo визначаються
-       автоматично. Впиши їх вручну тільки якщо підключиш власний домен.
+       НАЛАШТУВАННЯ ЗАВАНТАЖЕННЯ З ПАПКИ sermons/ ТА bible/
        ===================================================================== */
     const GITHUB_CONFIG = {
       owner: "",
       repo: "",
       folder: "sermons",
+      bibleFolder: "bible",
       cacheMinutes: 2
     };
 
     const FONT_MIN = 15;
     const FONT_MAX = 24;
     const CACHE_KEY = "sermons_archive_cache_v1";
+    const INLINE_VERSE_LIMIT = 6;
 
     let SERMONS = [];
+    const BIBLE_CACHE = new Map();
 
     const state = {
       search: "",
@@ -957,6 +1262,611 @@
       theme: localStorage.getItem("sermon_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
     };
 
+    const modalState = {
+      ref: null,
+      data: null,
+      tab: "both"
+    };
+
+    /* =====================================================================
+       ДОВІДНИК 66 КАНОНІЧНИХ КНИГ БІБЛІЇ (ПОРЯДОК ВІДПОВІДАЄ bible/01..66.json)
+       ===================================================================== */
+    const BIBLE_BOOKS_DEF = [
+      [1, "Буття", false, ["буття", "бут", "бытие", "быт"]],
+      [2, "Вихід", false, ["вихід", "виходу", "вих", "исход", "исх"]],
+      [3, "Левит", false, ["левит", "левита", "лев", "левит"]],
+      [4, "Числа", false, ["числа", "чисел", "чис"]],
+      [5, "Повторення Закону", false, ["повторення закону", "повторення", "повт", "второзаконие", "втор"]],
+      [6, "Ісус Навин", false, ["ісус навин", "ісуса навина", "нав", "иисус навин", "иисуса навина"]],
+      [7, "Суддів", false, ["книга суддів", "суддів", "суд", "судей", "судьи"]],
+      [8, "Рут", false, ["рут", "руфь", "руф"]],
+      [9, "1 Самуїлова", false, ["1 самуїлова", "1 самуїла", "1 сам", "1 царств", "1-а самуїлова", "1-я царств", "1 цар"]],
+      [10, "2 Самуїлова", false, ["2 самуїлова", "2 самуїла", "2 сам", "2 царств", "2-а самуїлова", "2-я царств", "2 цар"]],
+      [11, "1 Царів", false, ["1 царів", "1-а царів", "3 царств", "3-я царств", "3 цар"]],
+      [12, "2 Царів", false, ["2 царів", "2-а царів", "4 царств", "4-я царств", "4 цар"]],
+      [13, "1 Хронік", false, ["1 хроніки", "1 хронік", "1 хр", "1 паралипоменон", "1 пар", "1-а хроніки", "1-я паралипоменон"]],
+      [14, "2 Хронік", false, ["2 хроніки", "2 хронік", "2 хр", "2 паралипоменон", "2 пар", "2-а хроніки", "2-я паралипоменон"]],
+      [15, "Ездра", false, ["ездри", "ездра", "езд", "1 ездра", "ез"]],
+      [16, "Неемія", false, ["неемії", "неемія", "неем", "не"]],
+      [17, "Естер", false, ["естер", "есфір", "есфірі", "ест", "есфирь", "есф"]],
+      [18, "Йов", false, ["йова", "йов", "иова", "иов"]],
+      [19, "Псалми", false, ["псалтир", "псалтирь", "псалми", "псалмів", "псалма", "псалом", "пс"]],
+      [20, "Приповісті", false, ["приповістей", "приповісті", "приповість", "прип", "притч", "притчи", "притчей"]],
+      [21, "Екклезіяст", false, ["екклезіяста", "екклезіяст", "екклезіаст", "екклезіаста", "еккл", "екл", "екклесиаст", "екклесиаста"]],
+      [22, "Пісня над піснями", false, ["пісня над піснями", "пісня пісень", "песня песней", "песн", "пісн"]],
+      [23, "Ісая", false, ["ісаї", "ісая", "іс", "исаии", "исаия", "ис"]],
+      [24, "Єремія", false, ["єремії", "єремія", "єр", "єрем", "иеремии", "иеремия", "иер"]],
+      [25, "Плач Єремії", false, ["плач єремії", "плач єр", "плач иеремии", "плач"]],
+      [26, "Єзекіїль", false, ["єзекіїля", "єзекіїль", "єзек", "єз", "иезекииля", "иезекииль", "иез"]],
+      [27, "Даниїл", false, ["даниїла", "даниїл", "дан", "даниила", "даниил"]],
+      [28, "Осія", false, ["осії", "осія", "ос", "осии", "осия"]],
+      [29, "Йоїл", false, ["йоїла", "йоїл", "иоиля", "иоиль"]],
+      [30, "Амос", false, ["амоса", "амос", "ам"]],
+      [31, "Овдій", true, ["овдія", "овдій", "овд", "авдия", "авдий", "авд"]],
+      [32, "Йона", false, ["йони", "йона", "ионы", "иона"]],
+      [33, "Михей", false, ["михея", "михей", "мих"]],
+      [34, "Наум", false, ["наума", "наум"]],
+      [35, "Авакум", false, ["авакума", "авакум", "аввакума", "аввакум", "авв"]],
+      [36, "Софонія", false, ["софонії", "софонія", "соф", "софонии", "софония"]],
+      [37, "Огій", false, ["огія", "огій", "ог", "аггея", "аггей", "агг"]],
+      [38, "Захарія", false, ["захарії", "захарія", "зах", "захарии", "захария"]],
+      [39, "Малахії", false, ["малахії", "малахія", "мал", "малахии", "малахия"]],
+      [40, "Матвія", false, ["від матвія", "от матфея", "матвія", "матфея", "матв", "матф", "мт", "мф"]],
+      [41, "Марка", false, ["від марка", "от марка", "марка", "мк", "мр"]],
+      [42, "Луки", false, ["від луки", "от луки", "луки", "лк"]],
+      [43, "Івана", false, ["від івана", "от иоанна", "івана", "иоанна", "ів", "ин", "иоан"]],
+      [44, "Дії", false, ["дії апостолів", "діяння", "діянь", "дії", "діян", "деяния", "деяний", "деян"]],
+      [45, "До римлян", false, ["до римлян", "к римлянам", "римлян", "римлянам", "рим"]],
+      [46, "1 Коринтян", false, ["1-е до коринтян", "1 до коринтян", "1 коринтян", "1 коринфян", "1 коринфянам", "1-е коринфянам", "1 кор"]],
+      [47, "2 Коринтян", false, ["2-е до коринтян", "2 до коринтян", "2 коринтян", "2 коринфян", "2 коринфянам", "2-е коринфянам", "2 кор"]],
+      [48, "До галатів", false, ["до галатів", "к галатам", "галатів", "галатам", "гал"]],
+      [49, "До ефесян", false, ["до ефесян", "к ефесянам", "ефесян", "ефесянам", "еф"]],
+      [50, "До филип'ян", false, ["до филип'ян", "к филиппийцам", "филип'ян", "филипійців", "филиппийцам", "фил", "флп"]],
+      [51, "До колоссян", false, ["до колоссян", "к колоссянам", "колоссян", "колосян", "колоссянам", "кол"]],
+      [52, "1 Солунян", false, ["1-е до солунян", "1 до солунян", "1 солунян", "1 солунянам", "1 сол", "1-е фессалоникийцам", "1 фессалоникийцам", "1 фессалонікійців", "1 фес"]],
+      [53, "2 Солунян", false, ["2-е до солунян", "2 до солунян", "2 солунян", "2 солунянам", "2 сол", "2-е фессалоникийцам", "2 фессалоникийцам", "2 фессалонікійців", "2 фес"]],
+      [54, "1 Тимофія", false, ["1-е тимофію", "1-е тимофія", "1 тимофію", "1 тимофія", "1-е тимофею", "1 тимофею", "1 тим"]],
+      [55, "2 Тимофія", false, ["2-е тимофію", "2-е тимофія", "2 тимофію", "2 тимофія", "2-е тимофею", "2 тимофею", "2 тим"]],
+      [56, "До Тита", false, ["до тита", "к титу", "тита", "титу", "тит"]],
+      [57, "До Филимона", true, ["до филимона", "к филимону", "филимона", "филимону", "флм"]],
+      [58, "До євреїв", false, ["до євреїв", "к евреям", "євреїв", "евреям", "євр", "евр"]],
+      [59, "Якова", false, ["якова", "иакова", "як", "иак"]],
+      [60, "1 Петра", false, ["1-е петра", "1 петра", "1 пет", "1 пт"]],
+      [61, "2 Петра", false, ["2-е петра", "2 петра", "2 пет", "2 пт"]],
+      [62, "1 Івана", false, ["1-е івана", "1 івана", "1-е иоанна", "1 иоанна", "1 ів", "1 ін", "1 иоан"]],
+      [63, "2 Івана", true, ["2-е івана", "2 івана", "2-е иоанна", "2 иоанна", "2 ів", "2 ін", "2 иоан"]],
+      [64, "3 Івана", true, ["3-е івана", "3 івана", "3-е иоанна", "3 иоанна", "3 ів", "3 ін", "3 иоан"]],
+      [65, "Юда", true, ["юди", "юда", "иуды", "иуда", "юд", "иуд"]],
+      [66, "Об'явлення", false, ["об'явлення", "обявлення", "об'явл", "об'яв", "одкровення", "откровение", "откровения", "откр", "отк"]]
+    ];
+
+    function normKey(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/['’ʼ`]/g, "'")
+        .replace(/\u0069/g, "і")
+        .replace(/\u0049/g, "і")
+        .replace(/\./g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const BOOK_BY_ID = new Map();
+    const ALIAS_TO_BOOK = new Map();
+    const SHORT_AMBIGUOUS = new Set(["як", "ів", "іс", "мт", "мк", "мр", "лк", "ос", "ам", "ог", "ез", "не", "пс", "ін", "ин", "ис", "еф", "пт", "юд", "ям", "ов", "єр"]);
+
+    for (const [id, name, single, aliases] of BIBLE_BOOKS_DEF) {
+      const info = { id, name, single };
+      BOOK_BY_ID.set(id, info);
+      for (const a of aliases) {
+        ALIAS_TO_BOOK.set(normKey(a), info);
+      }
+    }
+
+    const SORTED_ALIASES = [...ALIAS_TO_BOOK.keys()].sort((a, b) => b.length - a.length);
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function buildAliasPattern(alias) {
+      return escapeRegex(alias)
+        .replace(/'/g, "['’ʼ`]?")
+        .replace(/ /g, "(?:[-–—\\s]+|\\.?\\s+)");
+    }
+
+    const FULL_ALIAS_PAT = SORTED_ALIASES.map(buildAliasPattern).join("|");
+    // Full reference: <book>.? <chapter>[:<verseRanges>] [optional (у синод. N)]
+    const BIBLE_REF_RE = new RegExp(
+      `(${FULL_ALIAS_PAT})(\\.?)\\s+(\\d{1,3})(?:\\s*:\\s*(\\d{1,3}(?:\\s*[-–—]\\s*\\d{1,3})?(?:\\s*,\\s*\\d{1,3}(?:\\s*[-–—]\\s*\\d{1,3})?(?!\\s*:))*)|\\s*[-–—]\\s*(\\d{1,3}))?(?:\\s*\\((?:у\\s+)?синод\\.?\\s*(\\d{1,3})\\))?`,
+      "gi"
+    );
+    // Standalone chapter:verse inside parentheses e.g. "(5:19–21)"
+    const BARE_PAREN_REF_RE = /\((\d{1,3})\s*:\s*(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–—]\s*\d{1,3})?(?!\s*:))*)\)/g;
+    // Find nearest book name in text chunk before "("
+    const BOOK_NAME_ONLY_RE = new RegExp(`(${FULL_ALIAS_PAT})(\\.?)`, "gi");
+
+    function isWordChar(ch) {
+      if (!ch) return false;
+      return /[0-9a-zA-Zа-яА-ЯіІїЇєЄґҐёЁ]/.test(ch);
+    }
+
+    function parseVerseRanges(str) {
+      if (!str) return null;
+      const parts = str.split(",").map(p => p.trim()).filter(Boolean);
+      const ranges = [];
+      for (const p of parts) {
+        const m = p.match(/^(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?$/);
+        if (!m) continue;
+        const a = Number(m[1]);
+        const b = m[2] ? Number(m[2]) : a;
+        ranges.push([Math.min(a, b), Math.max(a, b)]);
+      }
+      return ranges.length ? ranges : null;
+    }
+
+    function expandVerseRanges(ranges) {
+      const out = [];
+      for (const [a, b] of ranges) {
+        for (let v = a; v <= b; v++) out.push(v);
+      }
+      return [...new Set(out)];
+    }
+
+    function lookupBookNear(textBefore) {
+      const tail = textBefore.slice(-45);
+      let lastBook = null;
+      BOOK_NAME_ONLY_RE.lastIndex = 0;
+      let m;
+      while ((m = BOOK_NAME_ONLY_RE.exec(tail)) !== null) {
+        const prev = m.index > 0 ? tail[m.index - 1] : "";
+        const next = tail[m.index + m[0].length] || "";
+        if (isWordChar(prev) || isWordChar(next)) continue;
+        const book = ALIAS_TO_BOOK.get(normKey(m[1]));
+        if (book) lastBook = book;
+      }
+      return lastBook;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function makeRefButton(label, refObj, forceModal) {
+      const verseCount = refObj.verses ? expandVerseRanges(refObj.verses).length : 999;
+      const mode = forceModal || verseCount > INLINE_VERSE_LIMIT ? "modal" : "inline";
+      const payload = {
+        bookId: refObj.bookId,
+        bookName: refObj.bookName,
+        chapter: refObj.chapter,
+        verses: refObj.verses,
+        synOverride: refObj.synOverride || null,
+        mode
+      };
+      const attr = escapeHtml(JSON.stringify(payload));
+      return `<button type="button" class="bible-ref" data-ref="${attr}">${label}</button>`;
+    }
+
+    function linkifyPlainSegment(escapedText, forceModal = false) {
+      // First pass: replace full Bible references
+      let result = "";
+      let lastIdx = 0;
+      BIBLE_REF_RE.lastIndex = 0;
+      let m;
+      while ((m = BIBLE_REF_RE.exec(escapedText)) !== null) {
+        const fullMatch = m[0];
+        const rawAlias = m[1];
+        const hasDot = Boolean(m[2]);
+        const num1 = Number(m[3]);
+        const versePart = m[4] || null;
+        const singleRangeEnd = m[5] ? Number(m[5]) : null;
+        const synOverride = m[6] ? Number(m[6]) : null;
+
+        const prevChar = m.index > 0 ? escapedText[m.index - 1] : "";
+        const nextChar = escapedText[m.index + fullMatch.length] || "";
+        if (isWordChar(prevChar) || isWordChar(nextChar)) continue;
+
+        const aliasKey = normKey(rawAlias);
+        const book = ALIAS_TO_BOOK.get(aliasKey);
+        if (!book) continue;
+
+        // Guard against false positives like "Як 10 років"
+        if (SHORT_AMBIGUOUS.has(aliasKey) && !versePart && !hasDot) continue;
+
+        let chapter = num1;
+        let verses = versePart ? parseVerseRanges(versePart) : null;
+
+        // Single-chapter books: "Юда 20–21" or "Юда 1:20–21"
+        if (book.single && !versePart) {
+          chapter = 1;
+          verses = singleRangeEnd ? [[Math.min(num1, singleRangeEnd), Math.max(num1, singleRangeEnd)]] : [[num1, num1]];
+        } else if (!versePart && singleRangeEnd) {
+          // Skip chapter ranges like "Ісаї 40–41" from falsely attaching to verse
+          continue;
+        }
+
+        if (synOverride && book.id === 19) {
+          chapter = synOverride;
+        }
+
+        const refObj = {
+          bookId: book.id,
+          bookName: book.name,
+          chapter,
+          verses,
+          synOverride: synOverride && book.id === 19 ? Number(m[3]) : null
+        };
+
+        result += escapedText.slice(lastIdx, m.index);
+        result += makeRefButton(fullMatch, refObj, forceModal);
+        lastIdx = m.index + fullMatch.length;
+      }
+      result += escapedText.slice(lastIdx);
+
+      // Second pass: handle bare parenthetical refs like "у Посланні до Галатів (5:19–21)"
+      if (result.includes("(") && !result.includes("</button>")) {
+        result = result.replace(BARE_PAREN_REF_RE, (whole, chStr, vStr, offset) => {
+          const book = lookupBookNear(result.slice(0, offset));
+          if (!book) return whole;
+          const refObj = {
+            bookId: book.id,
+            bookName: book.name,
+            chapter: Number(chStr),
+            verses: parseVerseRanges(vStr)
+          };
+          return `(${makeRefButton(`${chStr}:${vStr}`, refObj, forceModal)})`;
+        });
+      } else if (result.includes("(")) {
+        // Also check bare "(5:19–21)" outside existing buttons
+        const parts = result.split(/(<button[^>]*>.*?<\/button>)/gi);
+        let built = "";
+        for (const part of parts) {
+          if (part.startsWith("<button")) {
+            built += part;
+          } else {
+            built += part.replace(BARE_PAREN_REF_RE, (whole, chStr, vStr, offset) => {
+              const ctx = (built + part.slice(0, offset)).replace(/<[^>]+>/g, " ");
+              const book = lookupBookNear(ctx);
+              if (!book) return whole;
+              const refObj = {
+                bookId: book.id,
+                bookName: book.name,
+                chapter: Number(chStr),
+                verses: parseVerseRanges(vStr)
+              };
+              return `(${makeRefButton(`${chStr}:${vStr}`, refObj, forceModal)})`;
+            });
+          }
+        }
+        result = built;
+      }
+
+      return result;
+    }
+
+    function linkifyHtml(htmlStr, forceModal = false) {
+      return String(htmlStr || "")
+        .split(/(<[^>]+>)/g)
+        .map(chunk => chunk.startsWith("<") ? chunk : linkifyPlainSegment(chunk, forceModal))
+        .join("");
+    }
+
+    function linkifyText(plainStr, forceModal = false) {
+      return linkifyPlainSegment(escapeHtml(plainStr), forceModal);
+    }
+
+    /* =====================================================================
+       ЗАВАНТАЖЕННЯ КНИГ БІБЛІЇ ТА СПІВСТАВЛЕННЯ ВІРШІВ (MSC22 <-> RST77)
+       ===================================================================== */
+    async function fetchBibleBook(bookId) {
+      if (BIBLE_CACHE.has(bookId)) return BIBLE_CACHE.get(bookId);
+      const fname = String(bookId).padStart(2, "0") + ".json";
+      const url = `./${GITHUB_CONFIG.bibleFolder}/${fname}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      BIBLE_CACHE.set(bookId, data);
+      return data;
+    }
+
+    function mapMscToSyn(bookId, ch, v) {
+      if (bookId === 20 && ch === 13 && v >= 14) return { ch: 13, v: v + 1 };
+      if (bookId === 20 && ch === 18 && v >= 8) return { ch: 18, v: v + 1 };
+      if (bookId === 27 && ch === 3 && v >= 24) return { ch: 3, v: v + 67 };
+      if (bookId === 45 && ch === 16 && v >= 25 && v <= 27) return { ch: 14, v: v - 1 };
+      if (bookId === 47 && ch === 11 && (v === 32 || v === 33)) return { ch: 11, v: 32 };
+      return { ch, v };
+    }
+
+    function formatRefTitle(refObj) {
+      const book = BOOK_BY_ID.get(refObj.bookId);
+      const name = book ? book.name : refObj.bookName;
+      if (!refObj.verses || !refObj.verses.length) return `${name} ${refObj.chapter}`;
+      const segs = refObj.verses.map(([a, b]) => a === b ? `${a}` : `${a}–${b}`).join(", ");
+      return `${name} ${refObj.chapter}:${segs}`;
+    }
+
+    function formatVerseText(raw) {
+      return escapeHtml(raw || "").replace(/\[([^\]]+)\]/g, '<span class="bib-bracket">[$1]</span>');
+    }
+
+    function buildVerseObjects(data, refObj) {
+      const { bookId, chapter } = refObj;
+      const mscCh = data.msc[String(chapter)] || [];
+      const verseNums = refObj.verses
+        ? expandVerseRanges(refObj.verses).filter(n => n >= 1 && n <= mscCh.length)
+        : mscCh.map((_, i) => i + 1);
+
+      const mscItems = verseNums.map(v => ({
+        ch: chapter,
+        v,
+        text: mscCh[v - 1] || ""
+      }));
+
+      const synItems = [];
+      const seenSyn = new Set();
+      let synShifted = false;
+
+      if (refObj.verses) {
+        for (const v of verseNums) {
+          const mapped = mapMscToSyn(bookId, chapter, v);
+          if (mapped.ch !== chapter || mapped.v !== v) synShifted = true;
+          const key = `${mapped.ch}:${mapped.v}`;
+          if (seenSyn.has(key)) continue;
+          seenSyn.add(key);
+          const synArr = data.syn[String(mapped.ch)] || [];
+          if (synArr[mapped.v - 1]) {
+            synItems.push({ ch: mapped.ch, v: mapped.v, text: synArr[mapped.v - 1] });
+          }
+        }
+      } else {
+        const synArr = data.syn[String(chapter)] || [];
+        for (let i = 0; i < synArr.length; i++) {
+          synItems.push({ ch: chapter, v: i + 1, text: synArr[i] });
+        }
+      }
+
+      // Paired list for "Разом" tab
+      const pairs = [];
+      for (const item of mscItems) {
+        const mapped = mapMscToSyn(bookId, item.ch, item.v);
+        const synArr = data.syn[String(mapped.ch)] || [];
+        const synText = synArr[mapped.v - 1] || "";
+        const isDiff = mapped.ch !== item.ch || mapped.v !== item.v;
+        pairs.push({
+          v: item.v,
+          mscText: item.text,
+          synLabel: isDiff ? (mapped.ch !== item.ch ? `${mapped.ch}:${mapped.v}` : `${mapped.v}`) : String(mapped.v),
+          synText
+        });
+      }
+
+      // Trailing extra verses present only in Synodal full chapter
+      if (!refObj.verses) {
+        const synArr = data.syn[String(chapter)] || [];
+        if (synArr.length > mscCh.length && !(bookId === 27 && chapter === 3) && !(bookId === 20 && (chapter === 13 || chapter === 18))) {
+          for (let i = mscCh.length; i < synArr.length; i++) {
+            pairs.push({
+              v: i + 1,
+              mscText: "",
+              synLabel: String(i + 1),
+              synText: synArr[i]
+            });
+          }
+        }
+      }
+
+      let synNote = "";
+      if (synShifted && synItems.length) {
+        const first = synItems[0];
+        const last = synItems[synItems.length - 1];
+        if (first.ch !== chapter) {
+          synNote = first.v === last.v ? `${first.ch}:${first.v}` : `${first.ch}:${first.v}–${last.v}`;
+        } else {
+          synNote = first.v === last.v ? `вірш ${first.v}` : `вірші ${first.v}–${last.v}`;
+        }
+      }
+
+      return { mscItems, synItems, pairs, synNote };
+    }
+
+    function renderVerseList(items) {
+      return items.map(it => `<span class="bib-verse-num">${it.v}</span>${formatVerseText(it.text)}`).join(" ");
+    }
+
+    function renderPsalmNote(refObj) {
+      if (!refObj.synOverride || refObj.bookId !== 19) return "";
+      return `<div class="bib-note-banner">В обох модулях (МСЦ ЕХБ і Синодальному) використовується слов’янська нумерація — це Псалом ${refObj.chapter}.</div>`;
+    }
+
+    /* =====================================================================
+       INLINE-РОЗГОРТАННЯ КОРОТКИХ ЦИТАТ
+       ===================================================================== */
+    async function toggleInlineBible(btnEl, refObj) {
+      const host = btnEl.closest("p, li, blockquote, .visual-block, h2");
+      if (!host) {
+        openBibleModal(refObj);
+        return;
+      }
+
+      const key = `${refObj.bookId}:${refObj.chapter}:${JSON.stringify(refObj.verses || [])}`;
+      const existing = host.nextElementSibling && host.nextElementSibling.classList.contains("bible-inline-card")
+        ? host.nextElementSibling
+        : null;
+
+      // Toggle off if same reference clicked again
+      if (existing && existing.dataset.key === key) {
+        existing.remove();
+        btnEl.classList.remove("open");
+        return;
+      }
+
+      // Close previous card on the same host
+      if (existing) {
+        const prevBtn = host.querySelector(".bible-ref.open");
+        if (prevBtn) prevBtn.classList.remove("open");
+        existing.remove();
+      }
+
+      const card = document.createElement("div");
+      card.className = "bible-inline-card";
+      card.dataset.key = key;
+      const title = formatRefTitle(refObj);
+
+      card.innerHTML = `
+        <div class="bible-inline-head">
+          <span class="bible-inline-title">📖 ${escapeHtml(title)}</span>
+          <div class="bible-inline-actions">
+            <button type="button" class="bible-close-btn" aria-label="Закрити">×</button>
+          </div>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.9em;">Завантаження цитати…</div>
+      `;
+      host.insertAdjacentElement("afterend", card);
+      btnEl.classList.add("open");
+
+      card.querySelector(".bible-close-btn").addEventListener("click", () => {
+        card.remove();
+        btnEl.classList.remove("open");
+      });
+
+      try {
+        const data = await fetchBibleBook(refObj.bookId);
+        if (!card.isConnected) return;
+        const { mscItems, synItems, synNote } = buildVerseObjects(data, refObj);
+        const chapterRef = { bookId: refObj.bookId, bookName: refObj.bookName, chapter: refObj.chapter, verses: null, mode: "modal" };
+
+        card.innerHTML = `
+          <div class="bible-inline-head">
+            <span class="bible-inline-title">📖 ${escapeHtml(title)}</span>
+            <div class="bible-inline-actions">
+              <button type="button" class="bible-chapter-link">Вся глава</button>
+              <button type="button" class="bible-close-btn" aria-label="Закрити">×</button>
+            </div>
+          </div>
+          ${renderPsalmNote(refObj)}
+          <div class="bib-tr-block">
+            <div class="bib-tr-label">МСЦ ЕХБ</div>
+            <div>${mscItems.length ? renderVerseList(mscItems) : "Вірш не знайдено."}</div>
+          </div>
+          <div class="bib-tr-block">
+            <div class="bib-tr-label">Синодальний${synNote ? `<span class="bib-tr-note">(${escapeHtml(synNote)})</span>` : ""}</div>
+            <div>${synItems.length ? renderVerseList(synItems) : "Вірш не знайдено."}</div>
+          </div>
+        `;
+
+        card.querySelector(".bible-close-btn").addEventListener("click", () => {
+          card.remove();
+          btnEl.classList.remove("open");
+        });
+        card.querySelector(".bible-chapter-link").addEventListener("click", () => {
+          openBibleModal(chapterRef, "msc");
+        });
+      } catch {
+        if (!card.isConnected) return;
+        card.innerHTML = `
+          <div class="bible-inline-head">
+            <span class="bible-inline-title">📖 ${escapeHtml(title)}</span>
+            <button type="button" class="bible-close-btn" aria-label="Закрити">×</button>
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.9em;">Не вдалося завантажити книгу (перевірте папку bible/ у репозиторії або інтернет).</div>
+        `;
+        card.querySelector(".bible-close-btn").addEventListener("click", () => {
+          card.remove();
+          btnEl.classList.remove("open");
+        });
+      }
+    }
+
+    /* =====================================================================
+       НИЖНЯ КАРТКА (МОДАЛКА) ДЛЯ ДОВГИХ УРИВКІВ І ЦІЛИХ ГЛАВ
+       ===================================================================== */
+    const bibleModal = document.getElementById("bibleModal");
+    const bibleModalTitle = document.getElementById("bibleModalTitle");
+    const bibleModalBody = document.getElementById("bibleModalBody");
+
+    function closeBibleModal() {
+      bibleModal.classList.remove("open");
+      bibleModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    function renderBibleModalContent() {
+      if (!modalState.data || !modalState.ref) return;
+      bibleModal.querySelectorAll(".bible-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === modalState.tab);
+      });
+
+      const { mscItems, synItems, pairs, synNote } = buildVerseObjects(modalState.data, modalState.ref);
+      const noteHtml = renderPsalmNote(modalState.ref);
+
+      if (modalState.tab === "msc") {
+        bibleModalBody.innerHTML = noteHtml + mscItems.map(it =>
+          `<p class="bib-verse-line"><span class="bib-verse-num">${it.v}</span>${formatVerseText(it.text)}</p>`
+        ).join("");
+      } else if (modalState.tab === "syn") {
+        const synBanner = synNote ? `<div class="bib-note-banner">У синодальному перекладі: ${escapeHtml(synNote)}.</div>` : "";
+        bibleModalBody.innerHTML = noteHtml + synBanner + synItems.map(it =>
+          `<p class="bib-verse-line"><span class="bib-verse-num">${it.v}</span>${formatVerseText(it.text)}</p>`
+        ).join("");
+      } else {
+        bibleModalBody.innerHTML = noteHtml + pairs.map(p => `
+          <div class="bib-pair">
+            ${p.mscText ? `<div><span class="bib-verse-num">${p.v}</span>${formatVerseText(p.mscText)}</div>` : `<div class="bib-tr-note">(Лише у синодальному перекладі)</div>`}
+            ${p.synText ? `<div class="bib-pair-syn"><span class="bib-verse-num">${escapeHtml(p.synLabel)}</span>${formatVerseText(p.synText)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+      bibleModalBody.scrollTop = 0;
+    }
+
+    async function openBibleModal(refObj, defaultTab = null) {
+      modalState.ref = refObj;
+      modalState.data = null;
+      modalState.tab = defaultTab || (refObj.verses ? "both" : "msc");
+
+      bibleModalTitle.textContent = formatRefTitle(refObj);
+      bibleModalBody.innerHTML = `<div style="text-align:center; padding: 28px 0; color: var(--text-muted);">Завантаження тексту…</div>`;
+      bibleModal.querySelectorAll(".bible-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === modalState.tab);
+      });
+      bibleModal.classList.add("open");
+      bibleModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+
+      try {
+        const data = await fetchBibleBook(refObj.bookId);
+        if (modalState.ref !== refObj) return;
+        modalState.data = data;
+        renderBibleModalContent();
+      } catch {
+        if (modalState.ref !== refObj) return;
+        bibleModalBody.innerHTML = `<div style="text-align:center; padding: 24px 0; color: var(--text-muted);">Не вдалося завантажити книгу. Перевірте, чи папка <strong>bible/</strong> завантажена у репозиторій.</div>`;
+      }
+    }
+
+    document.getElementById("bibleModalBackdrop").addEventListener("click", closeBibleModal);
+    document.getElementById("bibleModalClose").addEventListener("click", closeBibleModal);
+    bibleModal.querySelectorAll(".bible-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        modalState.tab = tab.dataset.tab;
+        renderBibleModalContent();
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bibleModal.classList.contains("open")) {
+        closeBibleModal();
+      }
+    });
+
+    /* =====================================================================
+       ІНТЕРФЕЙС АРХІВУ ПРОПОВІДЕЙ
+       ===================================================================== */
     const app = document.getElementById("app");
     const progressBar = document.getElementById("progressBar");
     const themeToggle = document.getElementById("themeToggle");
@@ -995,7 +1905,25 @@
     });
 
     document.getElementById("homeBtn").addEventListener("click", () => {
+      closeBibleModal();
       window.location.hash = "";
+    });
+
+    app.addEventListener("click", (e) => {
+      const btn = e.target.closest(".bible-ref");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        const refObj = JSON.parse(btn.dataset.ref);
+        if (refObj.mode === "modal") {
+          openBibleModal(refObj);
+        } else {
+          toggleInlineBible(btn, refObj);
+        }
+      } catch {
+        // ignore malformed ref
+      }
     });
 
     function showToast(msg) {
@@ -1118,7 +2046,7 @@
         SERMONS = valid;
         writeCache(valid);
         return { ok: true };
-      } catch (err) {
+      } catch {
         if (cached && cached.items && cached.items.length > 0) {
           SERMONS = sortSermons(cached.items);
           return { ok: true };
@@ -1163,20 +2091,12 @@
       });
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function renderVisual(v) {
       if (!v) return "";
       if (v.type === "flow") {
         return `
           <div class="visual-block">
-            ${v.caption ? `<div class="visual-caption">${escapeHtml(v.caption)}</div>` : ""}
+            ${v.caption ? `<div class="visual-caption">${linkifyText(v.caption, false)}</div>` : ""}
             <div class="flow-steps">
               ${(v.steps || []).map((step, i) => `
                 <span class="flow-step ${i === v.steps.length - 1 ? "final" : ""}">${escapeHtml(step)}</span>
@@ -1189,7 +2109,7 @@
       if (v.type === "compare") {
         return `
           <div class="visual-block">
-            ${v.caption ? `<div class="visual-caption">${escapeHtml(v.caption)}</div>` : ""}
+            ${v.caption ? `<div class="visual-caption">${linkifyText(v.caption, false)}</div>` : ""}
             <div class="compare-grid">
               <div class="compare-col ${escapeHtml(v.leftStyle || "")}">
                 <div class="compare-title">${escapeHtml(v.leftTitle)}</div>
@@ -1363,22 +2283,22 @@
           </div>
 
           <h1 class="article-title">${escapeHtml(sermon.title)}</h1>
-          <div class="article-scripture">Місця з Писання: ${escapeHtml(sermon.scripture)}</div>
+          <div class="article-scripture">Місця з Писання: ${linkifyText(sermon.scripture, true)}</div>
 
           ${sermon.keyVerse ? `
             <blockquote class="verse-box">
               <p class="verse-text">${escapeHtml(sermon.keyVerse.text)}</p>
-              <div class="verse-ref">${escapeHtml(sermon.keyVerse.ref)}</div>
+              <div class="verse-ref">${linkifyText(sermon.keyVerse.ref, false)}</div>
             </blockquote>
           ` : ""}
 
           ${(sermon.sections || []).map(sec => `
             <section class="section">
-              <h2>${escapeHtml(sec.heading)}</h2>
-              ${(sec.paragraphs || []).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+              <h2>${linkifyText(sec.heading, false)}</h2>
+              ${(sec.paragraphs || []).map(p => `<p>${linkifyText(p, false)}</p>`).join("")}
               ${sec.bullets && sec.bullets.length ? `
                 <ul>
-                  ${sec.bullets.map(b => `<li>${b}</li>`).join("")}
+                  ${sec.bullets.map(b => `<li>${linkifyHtml(b, false)}</li>`).join("")}
                 </ul>
               ` : ""}
               ${renderVisual(sec.visual)}
@@ -1391,7 +2311,7 @@
               <ul class="reading-list">
                 ${sermon.reading.map(r => `
                   <li>
-                    <span class="reading-ref">${escapeHtml(r.ref)}</span>
+                    <span class="reading-ref">${linkifyText(r.ref, true)}</span>
                     <span>${escapeHtml(r.note)}</span>
                   </li>
                 `).join("")}
@@ -1403,7 +2323,7 @@
             <section class="info-box">
               <h3>Питання для роздумів</h3>
               <ol class="questions-list">
-                ${sermon.questions.map(q => `<li>${escapeHtml(q)}</li>`).join("")}
+                ${sermon.questions.map(q => `<li>${linkifyText(q, false)}</li>`).join("")}
               </ol>
             </section>
           ` : ""}
@@ -1472,6 +2392,7 @@
     }
 
     function route() {
+      closeBibleModal();
       const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
       const found = SERMONS.find(s => s.id === id);
       if (found) {
